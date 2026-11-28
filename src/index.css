@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-primary: #0056b3;
+  --color-primary-dark: #004494;
+  --color-secondary: #15803d;
+  --color-accent: #0ea5e9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply font-sans text-slate-900 bg-white antialiased selection:bg-primary/15 selection:text-primary;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input[type="submit"],
+  input[type="button"],
+  [role="button"] {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer components {
+  /* Smooth glass navigation surface */
+  .glass {
+    @apply bg-white/88 backdrop-blur-md border-b border-slate-200/70;
+  }
+
+  /* Signature interactive button transitions (compositor-only, <= 200ms) */
+  .btn-primary {
+    @apply relative overflow-hidden inline-flex items-center justify-center gap-2 bg-primary text-white font-semibold rounded-xl shadow-sm shadow-primary/20 transition-[transform,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-primary-dark hover:-translate-y-0.5 hover:shadow-md hover:shadow-primary/25 active:translate-y-0 active:scale-[0.97] whitespace-nowrap shrink-0;
+  }
+
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .btn-primary:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-secondary {
+    @apply relative overflow-hidden inline-flex items-center justify-center gap-2 bg-white text-slate-800 border border-slate-200 font-semibold rounded-xl shadow-xs transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-slate-50 hover:border-slate-300 hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-[0.97] whitespace-nowrap shrink-0;
+  }
+
+  .btn-emerald {
+    @apply relative overflow-hidden inline-flex items-center justify-center gap-2 bg-secondary text-white font-semibold rounded-xl shadow-sm shadow-secondary/20 transition-[transform,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-emerald-800 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.97] whitespace-nowrap shrink-0;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal touch carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tabular figures for clinical stats & numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .btn-emerald,
+  .btn-primary::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}

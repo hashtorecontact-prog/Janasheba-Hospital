@@ -1,0 +1,10 @@
+{
+  "name": "Janasheba Hospital \u0026 Diagnostic Center - Best in Dhaka Mohammadpur",
+  "description": "A minimalistic medical website for Janasheba Hospital \u0026 Diagnostic Center (JH\u0026DC) featuring doctor profiles, services, and contact information in Bengali.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
