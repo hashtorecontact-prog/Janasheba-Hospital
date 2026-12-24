@@ -56,6 +56,7 @@ export default function DoctorProfile() {
         <SeoHead
           title={t('ডাক্তার পাওয়া যায়নি | জনসেবা হাসপাতাল', 'Doctor Not Found | Janasheba Hospital')}
           description={t('অনুরোধকৃত ডাক্তারের প্রোফাইল খুঁজে পাওয়া যায়নি।', 'The requested doctor profile could not be found.')}
+          noIndex
         />
         <div className="text-center space-y-5 bg-white p-8 rounded-2xl border border-slate-200 max-w-md w-full">
           <h1 className="text-2xl font-bold text-slate-900">
@@ -87,12 +88,14 @@ export default function DoctorProfile() {
     '@type': 'Physician',
     name: doctor.nameEn,
     alternateName: doctor.name,
+    url: `https://janasheba.com/doctor/${doctor.id}`,
     medicalSpecialty: doctor.category,
     description: `${doctor.title}. ${doctor.qualifications}`,
     image: doctor.image,
     worksFor: {
       '@type': 'Hospital',
       name: 'Janasheba Hospital & Diagnostic Center',
+      url: 'https://janasheba.com/',
       telephone: '+8801307225587',
       address: {
         '@type': 'PostalAddress',

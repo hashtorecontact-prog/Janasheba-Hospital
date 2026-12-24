@@ -5,9 +5,12 @@ interface SeoHeadProps {
   description: string;
   image?: string;
   type?: 'website' | 'profile';
+  canonicalPath?: string;
+  noIndex?: boolean;
   schema?: Record<string, unknown>;
 }
 
+const SITE_URL = 'https://janasheba.com';
 const DEFAULT_IMAGE = 'https://lh3.googleusercontent.com/d/1v-fXCxZfyRfc7FoAfZdEsL9-TS0Qjdlb';
 
 function upsertMeta(selector: string, attrName: 'name' | 'property', attrValue: string, content: string) {
@@ -25,12 +28,19 @@ export default function SeoHead({
   description,
   image = DEFAULT_IMAGE,
   type = 'website',
+  canonicalPath,
+  noIndex = false,
   schema,
 }: SeoHeadProps) {
   useEffect(() => {
     document.title = title;
 
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const rawPath = canonicalPath ?? window.location.pathname;
+    const normalizedPath =
+      rawPath === '/' || rawPath === ''
+        ? '/'
+        : `/${rawPath.replace(/^\/+|\/+$/g, '')}`;
+    const canonicalUrl = `${SITE_URL}${normalizedPath}`;
 
     let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -40,6 +50,7 @@ export default function SeoHead({
     }
     canonicalLink.setAttribute('href', canonicalUrl);
 
+    upsertMeta('meta[name="robots"]', 'name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow');
     upsertMeta('meta[name="description"]', 'name', 'description', description);
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', type);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
@@ -70,7 +81,7 @@ export default function SeoHead({
         current.remove();
       }
     };
-  }, [title, description, image, type, schema]);
+  }, [title, description, image, type, canonicalPath, noIndex, schema]);
 
   return null;
 }
