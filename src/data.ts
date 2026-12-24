@@ -92,7 +92,7 @@ export const doctors: Doctor[] = [
   // Orthopedic
   {
     id: 'dr-arif-anwar',
-    name: 'ডাঃ মোঃ আরিফ আনোয়ার',
+    name: 'ডাঃ মোঃ আরিফ আনওয়ার',
     nameEn: 'Dr. Arif Anwar',
     category: 'Orthopedic',
     categoryBn: 'অর্থোপেডিক বিশেষজ্ঞ',

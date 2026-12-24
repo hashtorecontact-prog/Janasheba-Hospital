@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="bg-slate-50 pt-14 pb-8 border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_0.8fr_1.3fr] gap-10 lg:gap-8 xl:gap-12">
           {/* Brand */}
           <div className="space-y-5">
             <div className="flex items-center gap-3">
@@ -134,11 +134,11 @@ export default function Footer() {
                   </a>
                 </div>
               </li>
-              <li className="flex items-start gap-3">
-                <Mail className="text-primary shrink-0 mt-0.5" size={18} />
+              <li className="flex items-center gap-2.5">
+                <Mail className="text-primary shrink-0" size={18} />
                 <a
                   href="mailto:janashebahospital.official@gmail.com"
-                  className="hover:text-primary transition-colors break-all text-xs sm:text-sm"
+                  className="hover:text-primary transition-colors whitespace-nowrap text-[11.5px] sm:text-xs xl:text-[13px]"
                 >
                   janashebahospital.official@gmail.com
                 </a>
