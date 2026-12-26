@@ -2,13 +2,13 @@ export const services = [
   { title: 'C-ARM OT', image: 'https://lh3.googleusercontent.com/d/1Lp_OnXMjp5f6RtK_1a4JQK69mv_5748g' },
   { title: 'C-ARM X-RAY', image: 'https://lh3.googleusercontent.com/d/1X9ycPhky1yQpTNebpwjkscvYSJOsFmHN' },
   { title: 'ICU Including Ventilator', image: 'https://lh3.googleusercontent.com/d/1bQhZr2DF1J9mK_DqjijlTOaEmxo0_hJ3' },
-  { title: 'Opthalmic Surgical Microscope', image: 'https://lh3.googleusercontent.com/d/1Ow9zXpKWn-PKzHnvXTTBX5ER08pxdFtw' },
+  { title: 'Ophthalmic Surgical Microscope', image: 'https://lh3.googleusercontent.com/d/1Ow9zXpKWn-PKzHnvXTTBX5ER08pxdFtw' },
   { title: 'Anesthesia Machine', image: 'https://lh3.googleusercontent.com/d/11HqUVrBFVVmR9QndVNz7ydz194qjfMwI' },
 ];
 
 export const labTests = [
   'CBC & ESR',
-  'S. Electrolytin (ALTec)',
+  'S. Electrolytes (ALTec)',
   'RBS',
   'S. Creatinine, Uric Acid',
   'Lipid Profile',
@@ -16,7 +16,7 @@ export const labTests = [
   'Blood Group (RH)',
   'HBsAg (ICT)',
   'HIV (ICT)',
-  'T3, T4, TSH (Harmone)',
+  'T3, T4, TSH (Hormone)',
   'HbA1C',
   'ASO, CRP, RA, VDRL, Widal Test',
   'Urine Routine Test',
@@ -33,7 +33,7 @@ export const stats = [
 export function getDoctorTitleEn(title: string, category: string): string {
   const map: Record<string, string> = {
     'হেড-নেক সার্জন': 'ENT & Head-Neck Surgeon',
-    'কিডনী সার্জন ও ইউরোলজী বিশেষজ্ঞ': 'Kidney & Urology Specialist Surgeon',
+    'কিডনি সার্জন ও ইউরোলজি বিশেষজ্ঞ': 'Kidney & Urology Specialist Surgeon',
     'Intensivist (আইসিইউ ও ক্রিটিক্যাল কেয়ার মেডিসিন বিশেষজ্ঞ)': 'ICU & Critical Care Intensivist',
     'ইন্টারনাল মেডিসিন বিশেষজ্ঞ': 'Internal Medicine Specialist',
     'জেনারেল এন্ড কলোরেক্টাল সার্জন': 'General & Colorectal Surgeon',
@@ -41,7 +41,7 @@ export function getDoctorTitleEn(title: string, category: string): string {
     'হেপাটোবিলিয়ারি এন্ড সার্জিক্যাল গ্যাস্ট্রোএন্টারোলজি বিশেষজ্ঞ':
       'Hepatobiliary & Surgical Gastroenterology Specialist',
     'অর্থোপেডিক সার্জন': 'Orthopedic & Trauma Surgeon',
-    'আর্থ্রোপ্লাষ্টি ও স্পাইন সার্জন': 'Arthroplasty & Spine Surgeon',
+    'আর্থ্রোপ্লাস্টি ও স্পাইন সার্জন': 'Arthroplasty & Spine Surgeon',
     'স্ত্রী রোগ বিশেষজ্ঞ ও সার্জন': 'Gynecologist & Obstetric Surgeon',
     'নিউরোসার্জন': 'Neurosurgeon (Brain & Spine)',
   };

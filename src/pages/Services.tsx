@@ -115,7 +115,7 @@ export default function Services() {
                   <span>{t('প্যাথলজি ও ডায়াগনস্টিক সেবা', 'Pathology & Diagnostics')}</span>
                 </p>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
-                  {t('ল্যাব টেস্ট সমূহ', 'Available Lab Tests')}
+                  {t('ল্যাব টেস্টসমূহ', 'Available Lab Tests')}
                 </h2>
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                   {t(
